@@ -305,21 +305,22 @@
         <div>
           <div class="meta mono"><span>Digital twin</span><span>Spacecraft operations</span><span>Personal project</span></div>
           <h3 class="with-logo"><span class="logo dark" aria-hidden="true"><svg viewBox="0 0 40 40" width="36" height="36"><rect x="15" y="15" width="10" height="10" rx="1.5" fill="oklch(0.52 0.09 235)"/><rect x="3" y="17" width="10" height="6" fill="none" stroke="oklch(0.85 0.13 195)" stroke-width="1.5"/><rect x="27" y="17" width="10" height="6" fill="none" stroke="oklch(0.85 0.13 195)" stroke-width="1.5"/><path d="M13 20 H15 M25 20 H27" stroke="oklch(0.85 0.13 195)" stroke-width="1.5"/><path d="M8 33 L14 33 L17 28 L21 36 L24 31 L32 31" fill="none" stroke="oklch(0.83 0.14 80)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>CubeSat power digital twin</span></h3>
-          <p>Will the battery hold? A digital twin of a CubeSat's electrical power system that stays in sync with telemetry, spots faults before the limits trip and forecasts when the spacecraft would fall into safe mode.</p>
+          <p>Will the battery hold? A digital twin of a CubeSat's electrical power system that stays in sync with telemetry, catches the faults that classic limit checks miss and forecasts when the spacecraft would fall into safe mode.</p>
           <ul>
             <li>Physics core: SGP4 orbit from TLEs, eclipses, solar array power and battery state of charge over days.</li>
             <li>Kalman filters estimate what no sensor measures: state of charge, real battery capacity, array health, hidden loads.</li>
             <li>Fault detection with CUSUM and a random-forest classifier: 78 % of injected faults caught with 1 % false alarms, against 18 % for classic limit checking.</li>
             <li>Monte Carlo prognosis of the time to safe mode, and a what-if study of the transmitter duty cycle to choose the corrective action.</li>
             <li>LLM operator assistant that explains each alarm, using the twin as a tool so it never invents numbers.</li>
+            <li>Checked against real telemetry from FUNcube-1 (AO-73): calibrated on one week, it predicted the next week's battery voltage within 34 mV RMS, against 163 mV for a generic datasheet model.</li>
           </ul>
           <div class="tags"><span>Python</span><span>NumPy</span><span>scikit-learn</span><span>FastAPI</span><span>Angular</span><span>Three.js</span></div>
           <div class="links"><a href="https://github.com/matildelucchesi/cubesat-power-twin">View the code on GitHub →</a></div>
         </div>
         <figure class="shot">
           <div class="win">
-            <div class="bar"><i></i><i></i><i></i><span class="mono">cubesat-power-twin · health monitoring</span></div>
-            <img src="img/cubesat-twin-health-monitoring.webp" width="1400" height="1000" loading="lazy" alt="Health monitoring view of the CubeSat power digital twin: an injected solar array degradation, the alarms of limit checking, CUSUM, the classifier and both combined side by side, the twin's estimates of state of charge, battery capacity, array factor and unexpected load, and the array factor estimate tracking the truth over time">
+            <div class="bar"><i></i><i></i><i></i><span class="mono">cubesat-power-twin · power simulation</span></div>
+            <img src="img/cubesat-twin-power-simulation.webp" width="1400" height="875" loading="lazy" alt="Power simulation view of the CubeSat power digital twin: a 1U CubeSat flying the orbit of FUNcube-1 (AO-73) from its TLE, with mean array power, load, energy margin, time in shadow and battery state of charge over three days, an orbit replay bar with live telemetry, and 3D views of the satellite on its orbit and of its sunlit faces">
           </div>
         </figure>
         <div class="flow four" aria-label="How the digital twin works">
