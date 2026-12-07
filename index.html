@@ -335,6 +335,30 @@
         </div>
       </article>
 
+      <article class="project" data-tags="space">
+        <div>
+          <div class="meta mono"><span class="flag">In progress</span><span>Parallel computing</span><span>University of Florence</span></div>
+          <h3>Parallel preprocessing of ESA spacecraft telemetry</h3>
+          <p>Before an anomaly detector can learn what "normal" looks like, years of spacecraft telemetry have to be summarised, rescaled and reduced. This project does it in parallel in C++, on 14 years and 76 sensor channels of a real ESA mission.</p>
+          <ul>
+            <li>Per-sensor statistics, z-score and min-max normalisation, covariance matrix and first principal component by power iteration.</li>
+            <li>Sequential baseline and OpenMP + SIMD version, compared stage by stage: which stages are limited by memory bandwidth, which by compute.</li>
+            <li>Experiments on thread count, scheduling, reductions vs atomics, false sharing and data layout, on a hybrid P-core/E-core CPU.</li>
+            <li>Numerical care (Welford variance, float vs double) and results checked against NumPy and scikit-learn.</li>
+          </ul>
+          <div class="tags"><span>C++</span><span>OpenMP</span><span>SIMD / AVX2</span><span>Python</span><span>NumPy</span></div>
+          <div class="links"><a href="https://github.com/matildelucchesi/satellite-telemetry-preprocessing-openmp">View the code on GitHub →</a></div>
+        </div>
+        <div class="flow" aria-label="How the preprocessing pipeline works">
+          <div class="cap mono">How it works</div>
+          <div class="node"><b>Raw telemetry</b><small>ESA Anomaly Dataset, Mission1</small></div>
+          <div class="link"><span>resampled to a 30 s grid</span></div>
+          <div class="node hot"><b>Parallel pipeline</b><small>statistics, normalisation, covariance</small></div>
+          <div class="link"><span>power iteration</span></div>
+          <div class="node"><b>Dominant mode</b><small>first principal component</small></div>
+        </div>
+      </article>
+
       <article class="project" data-tags="web">
         <div>
           <div class="meta mono"><span>Full-stack</span><span>Enterprise software</span></div>
